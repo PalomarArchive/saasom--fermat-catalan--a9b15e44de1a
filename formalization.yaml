@@ -1,0 +1,193 @@
+version: "v0.4"
+result_origin: source-based
+
+project:
+  name: "The Fermat–Catalan conjecture via the additive Granville inequality"
+  description: >-
+    We prove that only finitely many ordered triples (a^p, b^q, c^r) arise
+    from pairwise coprime positive integers a, b, c and positive integers
+    p, q, r with a^p + b^q = c^r and 1/p + 1/q + 1/r < 1. All six integers
+    vary. Different representations of one triple count once, even for unit
+    bases. We derive an explicit abc estimate from a proved binary-form
+    inequality. With K the abc multiplier at increment 1/82, the sharp
+    reciprocal-sum bound 41/42 gives c^r ≤ K (c^r)^(83/84), hence c^r ≤ K^84
+    for every signature. This symbolic bound is internal to the unconditional
+    finiteness proof. We do not enumerate the solutions.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11D61"]
+
+sources:
+  - title: "Effective Granville, Ridout, and Roth inequalities via whole-value scalar Bézout clearing"
+    authors: ["Sigurd Høystad"]
+    type: formalization
+    relationship: adapts
+    id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    location: "Solution.lean, EffectiveGranville.effective_granville_additive"
+    license: Apache-2.0
+    note: >-
+      PALOMAR-2026-12-15-000053. We apply the degree-three inequality at
+      every height to XY(X − Y), then derive a uniform bound for power triples.
+  - title: "Fermat-Catalan conjecture"
+    authors: ["The Formal Conjectures Authors"]
+    type: formalization
+    relationship: formalizes
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/2c4d229408b25c2df6e2ac43e42d3b95bfbf8d8a/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean#L30-L60"
+    location: "FermatCatalanConjecture.fermat_catalan, FC100OpenSet2.lean line 200"
+    license: Apache-2.0
+    note: "Statement and three definitions only. We supply the proof."
+  - title: "On the Equations z^m = F(x, y) and Ax^p + By^q = Cz^r"
+    authors: ["Henri Darmon", "Andrew Granville"]
+    type: paper
+    relationship: adapts
+    id: "https://doi.org/10.1112/blms/27.6.513"
+    location: "Bull. London Math. Soc. 27 (1995), no. 6, 513–543, p. 515 and §5.2, pp. 532–533"
+    note: >-
+      Equation (2)′ and the classical deduction from abc for positive
+      terms. We use abc increment 1/82 and an explicit multiplier. Their
+      Theorem 2 treats fixed exponents and is separate from this target.
+  - title: "Lecture on the abc conjecture and some of its consequences"
+    authors: ["Michel Waldschmidt"]
+    type: paper
+    relationship: background
+    id: "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/abcLahoreProceedings.pdf"
+    location: "Springer Proceedings in Mathematics and Statistics 98 (2015), 211–230, §3.3, Conjecture 11"
+    note: "The reciprocal gap and abc implication. We count power values as in (2)′."
+  - title: "Beal’s conjecture, Pillai’s equation and the strong Fermat–Catalan conjecture"
+    authors: ["Kika Zen-U Hotta"]
+    type: preprint
+    relationship: background
+    id: "https://hexagonmath.org/pdf/2612.02415v1"
+    location: "Theorem 1.4, p. 2"
+    note: "Reports a stronger classification up to exchange of summands. We neither rely on nor verify that claim."
+  - title: "Effective abc via Granville’s inequality for binary forms"
+    authors: ["Sigurd Høystad"]
+    type: formalization
+    relationship: adapts
+    id: "https://github.com/saasom/effective-abc-via-granville/blob/3f6735b113c8607edf393e0f58c1f436029c5121/ABCSolution.lean"
+    location: "The cubic specialization and conversion from logarithms"
+    license: Apache-2.0
+    note: >-
+      Source for the local helper only. This withdrawn submission is
+      neither a dependency nor a verification credential. Here we call
+      the public additive theorem in GranvilleRidout directly.
+  - title: "MathMoonshots, Fermat–Catalan reduction"
+    authors: ["MathMoonshots Contributors"]
+    type: formalization
+    relationship: adapts
+    location: "Dir5, Radical.lean, Interfaces.lean and FermatCatalan.lean"
+    license: Apache-2.0
+    note: >-
+      Internal development. The radical lemmas, parameterized abc estimate,
+      exponent analysis and finite-box argument are included locally in
+      FermatCatalan/Solution.lean. No external access to this source is needed.
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    location: "11 December 2026"
+    note: "Witt-ring methods enter transitively through the Granville proof."
+  - title: "Vojta’s conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    location: "11 December 2026"
+    note: "The integer probe obstruction enters through the imported Lean development."
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: "Direct Lake dependency GranvilleRidout, module Solution, PALOMAR-2026-12-15-000053."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory"
+    relationship: builds-on
+    note: >-
+      Transitive via GranvilleRidout's Lean 4.35.0 port, including
+      OAI.NumberTheory.EffectiveVojta.Obstruction.probe_obstruction_of_networks.
+      See its THIRD_PARTY_NOTICES.md for the Apache-2.0 adaptations.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/2c4d229408b25c2df6e2ac43e42d3b95bfbf8d8a/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean#L30-L60"
+    relationship: adapts
+    note: "Identical definitions and theorem statement with Mathlib imports and revised documentation."
+  - id: "https://github.com/saasom/effective-abc-via-granville/tree/3f6735b113c8607edf393e0f58c1f436029c5121"
+    relationship: adapts
+    note: "Local adaptation of proof code only. No import or package requirement."
+  - id: "https://github.com/fchiba002-sys/fermat-catalan-lean/tree/00e9a5bdebc9ae95acf008e388920c76091c66eb"
+    relationship: independent
+    note: >-
+      Fumito Chiba proves the same unconditional target on Lean 4.34.1
+      using OpenAI's log_radical_bound, and also proves the fixed-exponent variant.
+  - id: "https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/a5e968273a69d9ebbe54ae6d82c25d23b99f9b5e/lean/openai_unconditional/MarkPort"
+    relationship: independent
+    note: >-
+      Mark Vladimir Prizmic proves FermatCatalanUnconditional.fermat_catalan
+      via OpenAI's abc.variants.lt_constant_mul and a weak abc estimate.
+  - id: "https://github.com/peilinliu66-dev/jsp-000031-lean/tree/51641a4469262c02a77102b2e742a3fd3720cf4b"
+    relationship: independent
+    note: >-
+      Peilin Liu proves FermatCatalan.finite_values in a separate formulation
+      using OpenAI's effective abc machinery, with explicit bounds and a verified finite search.
+  - id: "https://github.com/StevenHrovat/abc-consequences-lean/blob/035e0a3b2833e1aa86d45d617278e4f1032af6dc/Solution.lean#L505"
+    relationship: other
+    note: >-
+      Steven Hrovat, PALOMAR-2026-12-15-000011. The theorem
+      fermat_catalan.variants.of_abc takes ABC.AbcConjecture as a hypothesis.
+  - id: "https://github.com/StevenHrovat/palomar-fermat-catalan-of-abc/tree/3e8628d1f48b015871c982c9a5049fcd5cf623f1"
+    relationship: other
+    note: "Steven Hrovat's separate conditional implication."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9921"
+    relationship: other
+    note: "Steven Hrovat's conditional variant at f3819d112c9a52648f0e55ceca205d2859944498."
+  - id: "https://github.com/markprizmic1-source/abc-consequences-lean/tree/ba927429657e1f75d58e12a3aaba3fe10035d12a"
+    relationship: other
+    note: "Mark Vladimir Prizmic's separate conditional variant assumes finite-exception abc."
+  - id: "https://github.com/0xOsprey/abc-consequences-lean/tree/6085f3756fa754e6b8acdeb11c4189dd61b1d1c5"
+    relationship: other
+    note: "Conditional fermat_catalan_of_abc from finite-exception abc."
+  - id: "https://github.com/abc1203/lean-math-results/tree/ccfda6cee5f6492e185595fd50689faa19301c09/cond-fermat-catalan/solution"
+    relationship: other
+    note: "finite_of_abcInequality explicitly assumes Alpöge's rational abc statement."
+  - id: "https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/18cd68b18d480940a64c70d7d12b022f3124b75b/Edition/P/Consequences/A/AbcCorollariesAndEffectiveBounds.lean#L76-L78"
+    relationship: other
+    note: >-
+      The reading edition of the Alpöge, Anonymous and Claude development
+      includes abc_implies_weighted_fermat_catalan, a weighted implication
+      taking ExplicitEstimateStatements as input.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT 6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, leanchecker, con-ron and NanoDa"
+  notes: >-
+    Sigurd Høystad directed the work. AI assistance covered the mathematical
+    reduction, Lean development, source comparisons, documentation and local checks.
+
+status:
+  scope: >-
+    The sole compared theorem is FermatCatalanConjecture.fermat_catalan.
+    The count concerns Solution and excludes the isolated Challenge placeholder.
+    The height bound is internal. No classification, fixed-exponent variant
+    or Beal theorem is submitted. Priority is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FermatCatalanConjecture.fermat_catalan"
+      file: "FermatCatalan/Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local agent review of the reference text, mathematical reduction, dependencies
+    and proof checks. No human peer review or priority is claimed.

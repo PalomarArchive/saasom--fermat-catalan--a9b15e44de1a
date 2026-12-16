@@ -1,0 +1,12 @@
+{
+  "challenge_module": "FermatCatalan.Challenge",
+  "solution_module": "FermatCatalan.Solution",
+  "theorem_names": [
+    "FermatCatalanConjecture.fermat_catalan"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
